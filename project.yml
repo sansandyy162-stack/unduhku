@@ -19,6 +19,8 @@ targets:
       path: UnduhKu/Info.plist
       properties:
         CFBundleDisplayName: UnduhKu
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
         UILaunchStoryboardName: ""
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
