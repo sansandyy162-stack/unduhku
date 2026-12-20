@@ -75,3 +75,33 @@ unit test di simulator, build Release `iphoneos` tanpa code signing, mengemas
 `Payload/UnduhKu.ipa`, dan menerbitkannya ke GitHub Release.
 
 Bundle ID: `com.masdien.unduhku` · Versi: 1.0.0
+
+## Versi PWA (tanpa sideload)
+
+Selain aplikasi native, ada versi PWA yang bisa langsung dipasang dari
+browser tanpa komputer dan tanpa kedaluwarsa 7 hari:
+
+**https://sansandyy162-stack.github.io/unduhku/**
+
+Cara pasang di iPhone:
+
+1. Buka URL di atas di **Safari**.
+2. Ketuk tombol **Bagikan** (ikon kotak dengan panah ke atas).
+3. Pilih **Tambahkan ke Layar Utama** → **Tambah**.
+4. UnduhKu muncul di layar utama seperti aplikasi biasa.
+
+Fitur PWA: tempel URL, progress + kecepatan + ETA, jeda/lanjut memakai
+Range bila server mengizinkan, antrean unduhan, simpan/bagikan file selesai.
+Kode sumbernya ada di folder `pwa/` dan di-deploy ke GitHub Pages lewat
+`.github/workflows/pages.yml`.
+
+Batasan PWA (jujur):
+
+- **CORS**: browser melarang PWA mengambil file dari situs lain kecuali
+  situsnya mengizinkan, dan hampir semua situs file/video tidak
+  mengizinkan — tempel URL dari situs seperti itu akan gagal. Untuk
+  unduhan dari situs mana pun, pakai aplikasi native di atas.
+- **Harus tetap terbuka**: iOS menghentikan PWA di background, jadi
+  aplikasi harus tetap terbuka di layar selama unduhan berjalan.
+- **File sangat besar bisa gagal** karena batas memori dan kuota
+  penyimpanan browser di iOS.

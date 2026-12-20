@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UnduhKu — Download Manager</title>
+<meta name="description" content="UnduhKu versi web (PWA): pengelola unduhan ringan yang bisa dipasang dari Safari/Chrome tanpa App Store.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b5ed7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="UnduhKu">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="appbar">
+  <img class="logo" src="icons/icon-192.png" alt="" width="34" height="34">
+  <div class="title">
+    <h1>UnduhKu</h1>
+    <p>Download manager versi web</p>
+  </div>
+  <button id="themeBtn" class="icon-btn" type="button" aria-label="Ganti tema">◐</button>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="tambahJudul">
+    <h2 id="tambahJudul">Tambah unduhan</h2>
+    <label class="field-label" for="urlInput">Alamat file (URL)</label>
+    <div class="url-row">
+      <input id="urlInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
+             spellcheck="false" placeholder="https://contoh.com/file.zip">
+      <button id="pasteBtn" type="button" class="btn secondary">Tempel</button>
+    </div>
+    <button id="addBtn" type="button" class="btn primary big">⬇ Unduh</button>
+    <p id="formMsg" class="msg" role="status" aria-live="polite"></p>
+    <p class="hint">Catatan: banyak situs memblokir unduhan lewat browser (CORS). Kalau gagal karena itu,
+      pakai aplikasi native UnduhKu. Selama mengunduh, aplikasi ini harus tetap terbuka —
+      iPhone menghentikan PWA yang berjalan di background.</p>
+  </section>
+
+  <section class="card" id="installCard" hidden>
+    <h2>Pasang di layar utama</h2>
+    <div id="installIos" hidden>
+      <ol class="steps">
+        <li>Ketuk tombol <strong>Bagikan</strong> di Safari (ikon kotak dengan panah ke atas).</li>
+        <li>Pilih <strong>Tambahkan ke Layar Utama</strong>.</li>
+        <li>Ketuk <strong>Tambah</strong> — UnduhKu muncul seperti aplikasi biasa.</li>
+      </ol>
+    </div>
+    <div id="installAndroid" hidden>
+      <p>Pasang UnduhKu supaya bisa dibuka dari layar utama tanpa browser.</p>
+      <button id="installBtn" type="button" class="btn primary">Pasang aplikasi</button>
+    </div>
+    <button id="installDismiss" type="button" class="btn ghost">Nanti saja</button>
+  </section>
+
+  <section class="card" aria-labelledby="daftarJudul">
+    <div class="row-between">
+      <h2 id="daftarJudul">Unduhan</h2>
+      <button id="clearDoneBtn" type="button" class="btn ghost small">Bersihkan selesai</button>
+    </div>
+    <p id="storageInfo" class="hint"></p>
+    <ul id="downloadList" class="downloads"></ul>
+    <p id="emptyMsg" class="empty">Belum ada unduhan. Tempel alamat file di atas untuk mulai.</p>
+  </section>
+
+  <section class="card">
+    <h2>Tentang versi web ini</h2>
+    <ul class="about">
+      <li>Maksimal 2 unduhan berjalan bersamaan, sisanya antre.</li>
+      <li>Bisa jeda &amp; lanjut bila server mendukung (Range); kalau tidak, unduh ulang dari awal.</li>
+      <li>File selesai tersimpan di penyimpanan browser — ketuk <strong>Simpan / Bagikan</strong>
+          untuk memindahkannya ke aplikasi Files.</li>
+      <li>File sangat besar bisa gagal karena batas penyimpanan browser.</li>
+    </ul>
+  </section>
+</main>
+
+<footer><p>UnduhKu PWA v1.0.0</p></footer>
+<script src="app.js" defer></script>
+</body>
+</html>
