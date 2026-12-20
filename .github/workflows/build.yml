@@ -1,0 +1,71 @@
+name: Build UnduhKu
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Unit tests (simulator)
+        run: |
+          DEVICE=$(xcrun simctl list devices available | grep -E "iPhone" | head -1 | sed -E 's/.*\(([-0-9A-Fa-f]+)\).*/\1/')
+          echo "Simulator: $DEVICE"
+          xcodebuild test \
+            -project UnduhKu.xcodeproj \
+            -scheme UnduhKu \
+            -destination "platform=iOS Simulator,id=$DEVICE" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build Release (iphoneos, unsigned)
+        run: |
+          xcodebuild build \
+            -project UnduhKu.xcodeproj \
+            -scheme UnduhKu \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Package IPA
+        run: |
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "UnduhKu.app")
+          echo "App: $APP"
+          rm -rf Payload UnduhKu.ipa
+          mkdir Payload
+          cp -R "$APP" Payload/
+          zip -qry UnduhKu.ipa Payload
+          ls -lh UnduhKu.ipa
+          unzip -l UnduhKu.ipa | head -20
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UnduhKu-ipa
+          path: UnduhKu.ipa
+
+      - name: Publish GitHub Release v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 UnduhKu.ipa --clobber
+          else
+            gh release create v1.0.0 UnduhKu.ipa \
+              --title "UnduhKu v1.0.0" \
+              --notes "Build pertama UnduhKu (IPA unsigned untuk sideload via AltStore/Sideloadly). Lihat README untuk cara pasang dan batasan."
+          fi
